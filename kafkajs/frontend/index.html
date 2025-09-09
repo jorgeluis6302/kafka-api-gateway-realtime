@@ -1,0 +1,28 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Kafka Notifications POC</title>
+</head>
+<body>
+  <h1>🔔 Realtime notifications</h1>
+  <ul id="notifications"></ul>
+
+  <script>
+    const ws = new WebSocket('ws://localhost:4000')
+    const notificationsElement = document.getElementById('notifications')
+
+    ws.onmessage = (event) => {
+      const message = JSON.parse(event.data)
+
+      if (message.type === 'USER_SIGNUP') {
+        const user = message.payload
+        const notification = document.createElement('li')
+        notification.textContent = `New user signed up: ${user.email}`
+        notificationsElement.appendChild(notification)
+      }
+    }
+  </script>
+</body>
+</html>
